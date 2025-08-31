@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BikeBridge</string>
+    <string name="off_adj">Uit</string>
+    <string name="bike">Fiets</string>
+    <string name="settings">Instellingen</string>
+</resources>

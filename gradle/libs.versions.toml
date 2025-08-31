@@ -1,0 +1,84 @@
+[versions]
+activity = "1.10.1"
+agp = "8.11.1"
+androidxEspresso = "3.7.0"
+androidxHilt = "1.2.0"
+androidxJunit = "1.3.0"
+composeBom = "2025.07.00"
+composeJunit = "1.8.3"
+composeUi = "1.8.3"
+graphicsShapes = "1.0.0-alpha05"
+hilt = "2.57"
+junit = "4.13.2"
+kotlin = "2.2.0"
+ksp = "2.2.0-2.0.2"
+ktx = "1.17.0"
+leakCanary = "2.14"
+lifecycle = "2.9.2"
+material = "1.3.2"
+mmkv = "2.2.3"
+navigation = "2.9.3"
+permissions = "0.37.3"
+room = "2.7.2"
+timber = "5.0.1"
+
+[libraries]
+# Core
+androidx-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "ktx" }
+androidx-activity = { group = "androidx.activity", name = "activity-compose", version.ref = "activity" }
+androidx-lifecycle-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-lifecycle-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-service = { group = "androidx.lifecycle", name = "lifecycle-service", version.ref = "lifecycle" }
+
+# UI
+androidx-compose-animation = { group = "androidx.compose.animation", name = "animation-graphics", version.ref = "composeUi" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "composeUi" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics", version.ref = "composeUi" }
+androidx-compose-ui-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview", version.ref = "composeUi" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling", version.ref = "composeUi" }
+androidx-graphics-shapes = { group = "androidx.graphics", name = "graphics-shapes-android", version.ref = "graphicsShapes" }
+
+# Navigation
+androidx-navigation = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
+
+# Room
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+
+# Dependency Injection
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-androidx-compiler = { group = "androidx.hilt", name = "hilt-compiler", version.ref = "androidxHilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "androidxHilt" }
+
+# Logging
+timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }
+
+# Preferences
+mmkv = { group = "com.tencent", name = "mmkv", version.ref = "mmkv" }
+
+# Misc
+androidx-compose-ui-junit = { group = "androidx.compose.ui", name = "ui-test-junit4", version.ref = "composeJunit" }
+androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest", version.ref = "composeUi" }
+androidx-espresso = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "androidxEspresso" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxJunit" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+leakcanary = { group = "com.squareup.leakcanary", name = "leakcanary-android", version.ref = "leakCanary" }
+permissions = { group = "com.google.accompanist", name = "accompanist-permissions", version.ref = "permissions" }
+
+[bundles]
+androidx-lifecycle = ["androidx-lifecycle-compose", "androidx-lifecycle-ktx", "androidx-lifecycle-service"]
+compose = ["androidx-compose-animation", "androidx-compose-bom", "androidx-compose-ui-graphics", "androidx-compose-material3", "androidx-compose-ui-preview", "androidx-compose-ui"]
+hilt = ["hilt-android", "hilt-navigation-compose"]
+room = ["androidx-room-ktx", "androidx-room-runtime"]
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

@@ -1,0 +1,34 @@
+steps:
+  build:
+    image: alvrme/alpine-android:android-36-jdk21
+    commands:
+      - ./gradlew :app:assembleRelease --no-build-cache --no-configuration-cache --no-daemon
+    when:
+      path: [app/**, build.gradle.kts, .woodpecker.yml]
+  sign:
+    image: alvrme/alpine-android:android-36-jdk21
+    environment:
+      APK_KS:
+        from_secret: APK_KS
+      APK_KS_ALIAS:
+        from_secret: APK_KS_ALIAS
+      APK_KS_PASS:
+        from_secret: APK_KS_PASS
+    commands:
+      - ./scripts/apk_sign.sh
+  publish:
+    image: woodpeckerci/plugin-gitea-release
+    settings:
+      base_url: https://codeberg.org
+      files:
+        - BikeBridge-arm64-v8a-release.apk
+        - BikeBridge-armeabi-v7a-release.apk
+        - BikeBridge-universal-release.apk
+        - BikeBridge-x86-release.apk
+        - BikeBridge-x86_64-release.apk
+      api_key:
+        from_secret: TOKEN
+      target: master
+      prerelease: true
+when:
+  event: [tag]

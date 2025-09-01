@@ -14,14 +14,15 @@ sealed class Payload(
 object BleConstants {
     // Assigned Numbers from Bluetooth
     object Manufacturers {
-        const val SHIMANO = 0x044A
         const val BOSCH = 0x02A6
         const val BOSCH_2 = 0xFE02
-        const val TREK = 0x0B86
         const val BROSE = 0x0C45
-        const val YAMAHA = 0x0CA1
+        const val DJI = 0x08AA
         const val FAZUA = 0x0B06
+        const val SHIMANO = 0x044A
         const val SRAM = 0x0933
+        const val TREK = 0x0B86
+        const val YAMAHA = 0x0CA1
     }
 
     object Characteristics {

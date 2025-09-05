@@ -4,7 +4,7 @@
     <p>⚠️ This app is a work in progress ⚠️</p>
     <p>Please read below about bike support</p>
 
-    [![](https://shields.rbtlog.dev/simple/dev.bg.bikebridge?style=flat-square)](https://shields.rbtlog.dev/dev.bg.bikebridge)
+[![](https://shields.rbtlog.dev/simple/dev.bg.bikebridge?style=flat-square)](https://shields.rbtlog.dev/dev.bg.bikebridge)
 </div>
 
 ## About

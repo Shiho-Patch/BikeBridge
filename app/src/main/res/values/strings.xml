@@ -2,13 +2,14 @@
     tools:ignore="MissingTranslation">
     <string name="app_name" translatable="false">BikeBridge</string>
 
-    <string name="shimano" translatable="false">Shimano</string>
     <string name="bosch" translatable="false">Bosch</string>
-    <string name="trek" translatable="false">Trek</string>
     <string name="brose" translatable="false">Brose</string>
-    <string name="yamaha" translatable="false">Yamaha</string>
+    <string name="dji" translatable="false">DJI</string>
     <string name="fazua" translatable="false">Fazua</string>
+    <string name="shimano" translatable="false">Shimano</string>
     <string name="sram" translatable="false">SRAM</string>
+    <string name="trek" translatable="false">Trek</string>
+    <string name="yamaha" translatable="false">Yamaha</string>
     <string name="unknown_manufacturer">Unknown manufacturer</string>
 
     <string name="mode_eco">Eco</string>

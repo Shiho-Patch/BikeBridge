@@ -120,26 +120,28 @@ object BikeUtil {
 
     fun getManufacturerResource(manufacturerId: Int): Int {
         return when (manufacturerId) {
-            BleConstants.Manufacturers.SHIMANO -> R.string.shimano
             BleConstants.Manufacturers.BOSCH,
             BleConstants.Manufacturers.BOSCH_2 -> R.string.bosch
-            BleConstants.Manufacturers.TREK -> R.string.trek
             BleConstants.Manufacturers.BROSE -> R.string.brose
-            BleConstants.Manufacturers.YAMAHA -> R.string.yamaha
+            BleConstants.Manufacturers.DJI -> R.string.dji
             BleConstants.Manufacturers.FAZUA -> R.string.fazua
+            BleConstants.Manufacturers.SHIMANO -> R.string.shimano
             BleConstants.Manufacturers.SRAM -> R.string.sram
+            BleConstants.Manufacturers.TREK -> R.string.trek
+            BleConstants.Manufacturers.YAMAHA -> R.string.yamaha
             else -> R.string.unknown_manufacturer
         }
     }
 
     private val bikeList = listOf(
-        BleConstants.Manufacturers.SHIMANO,
         BleConstants.Manufacturers.BOSCH,
         BleConstants.Manufacturers.BOSCH_2,
-        BleConstants.Manufacturers.TREK,
         BleConstants.Manufacturers.BROSE,
-        BleConstants.Manufacturers.YAMAHA,
+        BleConstants.Manufacturers.DJI,
         BleConstants.Manufacturers.FAZUA,
-        BleConstants.Manufacturers.SRAM
+        BleConstants.Manufacturers.SHIMANO,
+        BleConstants.Manufacturers.SRAM,
+        BleConstants.Manufacturers.TREK,
+        BleConstants.Manufacturers.YAMAHA
     )
 }

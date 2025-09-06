@@ -26,6 +26,35 @@ You are also able to send custom payloads to any Bluetooth characteristic on the
 - [x] See bike info (e.g. serial number, MAC address, etc.)
 - [x] HUD
 
+## Install
+### Prebuilt binaries
+- Available to download in the [releases](https://codeberg.org/bg443/BikeBridge/releases) tab
+- You can see the steps of the build on [BikeBridge's CI page](https://ci.codeberg.org/repos/15156)
+
+<br />
+<div>
+    <a href="https://apt.izzysoft.de/fdroid/index/apk/dev.bg.bikebridge" rel="noopener noreferrer" target=_blank><img src="./assets/IzzyOnDroidButtonGreyBorder.svg" height="60" alt="Get it on IzzyOnDroid"></a>&nbsp;&nbsp;&nbsp;
+    <a href="https://codeberg.org/bg443/BikeBridge/releases" rel="noopener noreferrer" target=_blank><img src="./assets/codeberg.svg" height=60 alt="Get it on Codeberg" /></a>&nbsp;&nbsp;&nbsp;
+    <a href="https://github.com/ImranR98/Obtainium" rel="noopener noreferrer" target="_blank"> <img src="./assets/badge_obtainium.png" height="60" alt="Get it on Obtainium" /></a>&nbsp;&nbsp;&nbsp;
+    <a href="https://codeberg.org/bg443/BikeBridge/releases.rss" rel="noopener noreferrer" target=_blank><img src="./assets/RSS.svg" height=60 alt="Follow with RSS" /></a>
+</div>
+
+### Build from source
+
+```shell
+./gradlew :app:assembleRelease
+```
+
+## Screenshots
+<div align="center">
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="" loading="lazy" width="20%" />
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="" loading="lazy" width="20%" />
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="" loading="lazy" width="20%" />
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="" loading="lazy" width="20%" />
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" alt="" loading="lazy" width="20%" />
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" alt="" loading="lazy" width="20%" />
+</div>
+
 ## Bike Support
 | Manufacturer | Series    | Supported |
 |--------------|-----------|-----------|
@@ -62,5 +91,9 @@ BikeBridge requires a few permissions in order to function:
 BikeBridge does not, and never will, require an internet connection.
 
 ## License
+<img src="assets/gpl_v3.svg" height=100 />
+<br />
 
-BikeBridge is Free Software [licensed](./LICENSE) under the copyleft GNU GPL v3 License.
+BikeBridge is free software: you can redistribute it and/or modify it under the terms of the [GNU GPL-3.0-or-later License](./LICENSE) as published by the Free Software Foundation.
+
+This software is provided with no warranty.

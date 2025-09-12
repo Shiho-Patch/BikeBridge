@@ -108,4 +108,7 @@
     <string name="ascii" translatable="false">ASCII</string>
     <string name="inferred_type">Inferred type: %1$s</string>
     <string name="tx_payload">tx: %1$s (%2$d bytes)</string>
+
+    <string name="bikebridge_exception">Oh no! BikeBridge encountered an error!</string>
+    <string name="bikebridge_exception_description">Tap for more information</string>
 </resources>

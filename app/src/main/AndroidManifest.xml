@@ -46,6 +46,10 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".ExceptionActivity"
+            android:exported="false"
+            android:theme="@style/Theme.BikeBridge" />
+
         <service
             android:name=".service.BluetoothGattService"
             android:enabled="true"

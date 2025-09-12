@@ -1,15 +1,17 @@
 package dev.bg.bikebridge.util
 
-import android.graphics.Color
+import androidx.core.graphics.toColorInt
 import androidx.compose.ui.graphics.Color as ComposeColor
 
 object Constants {
+    val EXCEPTION_NOTIFICATION_CHANNEL = "exception" to "Crashes"
+
     object IndicatorColors {
-        val High = ComposeColor(Color.parseColor("#CDFAD5"))
-        val Medium = ComposeColor(Color.parseColor("#FFCF96"))
-        val Low = ComposeColor(Color.parseColor("#FF8080"))
+        val High = ComposeColor("#CDFAD5".toColorInt())
+        val Medium = ComposeColor("#FFCF96".toColorInt())
+        val Low = ComposeColor("#FF8080".toColorInt())
     }
     object Colors {
-        val ErrorRed = ComposeColor(Color.parseColor("#F6685E"))
+        val ErrorRed = ComposeColor("#F6685E".toColorInt())
     }
 }

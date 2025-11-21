@@ -22,6 +22,6 @@ for file in ./app/build/outputs/apk/release/*.apk; do
     if [ -f "$file" ]; then
         arch=$(basename "${file}" | sed s/"app-"//g | sed s/"-unsigned"//g)
         echo "Signing ${arch}..."
-        apksigner sign --ks /tmp/keystore.keystore --ks-key-alias "${APK_KS_ALIAS}" --ks-pass pass:"${APK_KS_PASS}" --out "BikeBridge-${arch}" "$file"
+        apksigner sign --alignment-preserved --ks /tmp/keystore.keystore --ks-key-alias "${APK_KS_ALIAS}" --ks-pass pass:"${APK_KS_PASS}" --out "BikeBridge-${arch}" "$file"
     fi
 done

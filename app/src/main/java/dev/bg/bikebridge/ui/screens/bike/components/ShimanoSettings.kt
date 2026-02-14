@@ -109,6 +109,11 @@ fun ShimanoSettings(
                             displayLanguage = language
                             Timber.d("Language: ${ctx.getString(language.res)}")
                         }
+                        // display units
+                        event.payload.startsWith(BleConstants.Characteristics.Shimano.Write.Settings.DISPLAY_UNIT_FILTER) -> {
+                            val units = BikeUtil.Shimano.getDisplayUnits(event.payload)
+                            Timber.d("Units: ${ctx.getString(units.res)}")
+                        }
                     }
                 }
             }

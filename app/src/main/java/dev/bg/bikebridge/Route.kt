@@ -35,7 +35,7 @@ object Route {
     private val actionsOnly = listOf(Scan)
     private val gone = listOf(Permissions, Enable)
 
-    fun getScaffoldVisibility(destination: NavDestination?): ScaffoldVisibility     {
+    fun getScaffoldVisibility(destination: NavDestination?): ScaffoldVisibility {
         return when (destination?.route) {
             Permissions::class.qualifiedName.toString() -> ScaffoldVisibility.Gone
             Enable::class.qualifiedName.toString() -> ScaffoldVisibility.Gone

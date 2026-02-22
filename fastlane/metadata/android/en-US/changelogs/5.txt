@@ -1,0 +1,2 @@
+- Add passkey value (read only) for Shimano EP8 powertrains
+

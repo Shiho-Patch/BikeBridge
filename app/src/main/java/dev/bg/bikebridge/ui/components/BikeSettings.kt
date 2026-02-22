@@ -41,6 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.bg.bikebridge.R
 import dev.bg.bikebridge.ble.Payload
+import dev.bg.bikebridge.util.byteArrayOfInts
 import dev.bg.bikebridge.util.ktx.toHexString
 
 @Composable
@@ -259,6 +260,54 @@ fun <T: Payload> BikeSettingsOptionDialog(
 }
 
 @Composable
+fun BikeSettingsStringDialog(
+    title: String,
+    value: String?,
+    waiting: Boolean
+) {
+    var payloadDialog by remember { mutableStateOf(false) }
+    var passkeyDialog by remember { mutableStateOf(false) }
+
+    Row(
+        Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Row(
+            Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(title)
+            IconButton(onClick = { payloadDialog = true }) {
+                Icon(
+                    Icons.Filled.Info,
+                    contentDescription = stringResource(R.string.payload_info)
+                )
+            }
+        }
+        if (waiting) {
+            SmallCircularProgressIndicator(Modifier.size(24.dp))
+            Spacer(Modifier.size(4.dp))
+        } else {
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(value.toString())
+            }
+        }
+    }
+
+    PayloadDialog(
+        payloadDialog,
+        listOf(Pair(R.string.passkey, byteArrayOfInts(0x31, 0x32, 0x33, 0x34, 0x35, 0x36))),
+    ) { payloadDialog = false }
+//    PasskeyDialog(passkeyDialog) {
+//        passkeyDialog = false
+//    }
+}
+
+@Composable
 private fun PayloadDialog(
     visible: Boolean,
     payloadInfo: List<Pair<Int, ByteArray?>>,
@@ -305,6 +354,31 @@ private fun PayloadDialog(
                         }
                     }
                 }
+            }
+        )
+    }
+}
+
+@Composable
+fun PasskeyDialog(
+    visible: Boolean,
+    onDismissRequest: () -> Unit
+) {
+    if (visible) {
+        AlertDialog(
+            onDismissRequest = onDismissRequest,
+            dismissButton = {
+                Button(onClick = onDismissRequest) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(onClick = onDismissRequest) {
+                    Text(stringResource(R.string.save))
+                }
+            },
+            title = { Text(stringResource(R.string.passkey)) },
+            text = {
             }
         )
     }

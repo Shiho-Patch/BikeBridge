@@ -446,7 +446,8 @@ class BluetoothGattService: LifecycleService() {
                                     gear = it.shimanoState?.gear,
                                     totalDistance = it.shimanoState?.totalDistance,
                                     averageSpeed = it.shimanoState?.averageSpeed,
-                                    maxSpeed = it.shimanoState?.maxSpeed
+                                    maxSpeed = it.shimanoState?.maxSpeed,
+                                    passkey = it.shimanoState?.passkey
                                 )
                             )
                         }
@@ -461,7 +462,8 @@ class BluetoothGattService: LifecycleService() {
                                     gear = bytes[5].toInt(),
                                     totalDistance = it.shimanoState?.totalDistance,
                                     averageSpeed = it.shimanoState?.averageSpeed,
-                                    maxSpeed = it.shimanoState?.maxSpeed
+                                    maxSpeed = it.shimanoState?.maxSpeed,
+                                    passkey = it.shimanoState?.passkey
                                 )
                             )
                         }
@@ -477,7 +479,8 @@ class BluetoothGattService: LifecycleService() {
                                     gear = it.shimanoState?.gear,
                                     totalDistance = BikeUtil.Shimano.getTotalDistance(uBytes),
                                     averageSpeed = BikeUtil.Shimano.getAverageSpeed(uBytes),
-                                    maxSpeed = BikeUtil.Shimano.getMaxSpeed(uBytes)
+                                    maxSpeed = BikeUtil.Shimano.getMaxSpeed(uBytes),
+                                    passkey = it.shimanoState?.passkey
                                 )
                             )
                         }
@@ -496,6 +499,20 @@ class BluetoothGattService: LifecycleService() {
                                 passkey = passkey
                             )
                         )
+                        _state.update {
+                            it.copy(
+                                shimanoState = ShimanoState(
+                                    mode = it.shimanoState?.mode ?: BleConstants.Characteristics.Shimano.Mode.Unknown,
+                                    cadence = it.shimanoState?.cadence ?: 0,
+                                    speed = it.shimanoState?.speed ?: 0f,
+                                    gear = it.shimanoState?.gear,
+                                    totalDistance = it.shimanoState?.totalDistance,
+                                    averageSpeed = it.shimanoState?.averageSpeed,
+                                    maxSpeed = it.shimanoState?.maxSpeed,
+                                    passkey = passkey
+                                )
+                            )
+                        }
                     }
                 }
             }

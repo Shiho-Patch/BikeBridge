@@ -9,5 +9,6 @@ data class ShimanoState(
     val gear: Int?,
     val totalDistance: Float?, // km
     val averageSpeed: Float?,
-    val maxSpeed: Float?
+    val maxSpeed: Float?,
+    val passkey: String?
 )

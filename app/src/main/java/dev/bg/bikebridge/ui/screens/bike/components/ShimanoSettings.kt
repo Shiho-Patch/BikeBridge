@@ -44,6 +44,7 @@ import dev.bg.bikebridge.data.state.GattServiceState
 import dev.bg.bikebridge.service.BluetoothGattService
 import dev.bg.bikebridge.ui.components.BikeSettingsOptionDialog
 import dev.bg.bikebridge.ui.components.BikeSettingsSegmentedButtons
+import dev.bg.bikebridge.ui.components.BikeSettingsStringDialog
 import dev.bg.bikebridge.ui.components.BikeSettingsSwitch
 import dev.bg.bikebridge.ui.components.MonospaceText
 import dev.bg.bikebridge.util.BikeUtil
@@ -232,6 +233,11 @@ fun ShimanoSettings(
                                 }
                             )
                         }
+                    )
+                    BikeSettingsStringDialog(
+                        title = stringResource(R.string.passkey),
+                        value = state.shimanoState?.passkey,
+                        waiting = state.shimanoState?.passkey == null
                     )
                 }
             }

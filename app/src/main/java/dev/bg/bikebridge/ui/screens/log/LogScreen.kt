@@ -1,6 +1,7 @@
 package dev.bg.bikebridge.ui.screens.log
 
 import android.app.Activity
+import android.content.ClipData
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -24,24 +25,28 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.bg.bikebridge.LocalGattBinder
 import dev.bg.bikebridge.R
 import dev.bg.bikebridge.ui.components.MonospaceText
+import kotlinx.coroutines.launch
 import java.io.FileOutputStream
 
 @Composable
 fun LogScreen() {
     val ctx = LocalContext.current
     val binder = LocalGattBinder.current
-    val clipboardManager = LocalClipboardManager.current
+    val clipboardManager = LocalClipboard.current
+
+    val scope = rememberCoroutineScope()
 
     binder ?: return
 
@@ -88,7 +93,9 @@ fun LogScreen() {
             ElevatedAssistChip(
                 onClick = {
                     if (logEntries.isNotEmpty()) {
-                        clipboardManager.setText(AnnotatedString(logEntries.joinToString("\n")))
+                        scope.launch {
+                            clipboardManager.setClipEntry(ClipEntry(ClipData.newPlainText("Log", logEntries.joinToString("\n"))))
+                        }
                     }
                 },
                 label = { Text(stringResource(R.string.copy_log)) },

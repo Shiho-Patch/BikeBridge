@@ -1,5 +1,6 @@
 package dev.bg.bikebridge
 
+import android.content.ClipData
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -34,11 +35,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import dev.bg.bikebridge.ui.components.MonospaceText
 import dev.bg.bikebridge.ui.theme.BikeBridgeTheme
@@ -58,7 +59,7 @@ class ExceptionActivity: ComponentActivity() {
         setContent {
             BikeBridgeTheme {
                 val ctx = LocalContext.current
-                val clipboardManager = LocalClipboardManager.current
+                val clipboardManager = LocalClipboard.current
 
                 val scope = rememberCoroutineScope()
 
@@ -126,7 +127,9 @@ class ExceptionActivity: ComponentActivity() {
                         ) {
                             CopyLog {
                                 if (stacktrace.isNotEmpty()) {
-                                    clipboardManager.setText(AnnotatedString(stacktrace))
+                                    scope.launch {
+                                        clipboardManager.setClipEntry(ClipEntry(ClipData.newPlainText("Stacktrace", stacktrace)))
+                                    }
                                 }
                             }
                             SaveLog {

@@ -1,4 +1,5 @@
 import com.android.build.api.variant.FilterConfiguration
+import com.android.build.gradle.internal.tasks.factory.dependsOn
 
 plugins {
     alias(libs.plugins.android.application)

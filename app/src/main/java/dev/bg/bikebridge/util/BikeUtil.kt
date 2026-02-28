@@ -3,6 +3,7 @@ package dev.bg.bikebridge.util
 import android.annotation.SuppressLint
 import dev.bg.bikebridge.R
 import dev.bg.bikebridge.ble.BleConstants
+import dev.bg.bikebridge.util.ktx.toUtf8
 import dev.bg.bikebridge.util.ktx.xor
 import javax.crypto.Cipher
 import javax.crypto.spec.SecretKeySpec
@@ -109,6 +110,10 @@ object BikeUtil {
                 else -> BleConstants.Characteristics.Shimano.DisplayUnits.Unknown
             }
         }
+
+        fun decodePasskey(bytes: ByteArray): String = bytes.toUtf8()
+
+        fun encodePasskey(passkey: String): ByteArray = passkey.toByteArray(Charsets.UTF_8)
 
         val INIT_PRESHARED_IV = listOf(128, 1048704, 17825920, 74449024, -95420288, 66060416, -98566016, 126877824, 85983360, 75497600).xor()
         val PRESHARED_IV = listOf(128, 2097280, -47185792, -104857472, -96468864, 39846016, -60817280, -113246080, -30408576, 11534464, -57671552, 35651712, -25165696, 128974976, -78643072, -120586112).xor()

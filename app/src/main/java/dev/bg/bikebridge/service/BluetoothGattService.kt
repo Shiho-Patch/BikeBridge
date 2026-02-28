@@ -489,7 +489,7 @@ class BluetoothGattService: LifecycleService() {
             }
             BleConstants.Characteristics.Shimano.PASSKEY -> {
                 val mac = bluetoothGatt?.device?.address
-                val passkey = bytes.toUtf8()
+                val passkey = BikeUtil.Shimano.decodePasskey(bytes)
                 if (mac != null && passkey.length == 6) {
                     log("rx - Passkey: ${passkey.censor(enabled = censorLog)}")
                     lifecycleScope.launch {

@@ -237,7 +237,11 @@ fun ShimanoSettings(
                     BikeSettingsStringDialog(
                         title = stringResource(R.string.passkey),
                         value = state.shimanoState?.passkey,
-                        waiting = state.shimanoState?.passkey == null
+                        regex = Regex("[1-9][0-9]{5}"),
+                        waiting = state.shimanoState?.passkey == null,
+                        onChange = { passkey ->
+                            binder.updateShimanoPasskey(passkey)
+                        }
                     )
                 }
             }

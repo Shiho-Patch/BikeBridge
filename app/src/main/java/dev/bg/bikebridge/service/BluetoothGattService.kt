@@ -150,7 +150,8 @@ class BluetoothGattService: LifecycleService() {
         log("Starting scan")
         _state.update {
             it.copy(
-                scanning = true
+                scanning = true,
+                bikesFound = emptyList()
             )
         }
         val scanSettings = ScanSettings.Builder()
@@ -311,6 +312,20 @@ class BluetoothGattService: LifecycleService() {
             )
         )
         consumeNextOp()
+    }
+
+    private fun readCharacteristic(
+        uuid: UUID,
+        enqueueOnly: Boolean = false
+    ) {
+        opQueue.add(
+            ReadCharacteristic(
+                bikeCharacteristics.filter { it.isReadable() }.find { it.uuid == uuid } ?: return
+            )
+        )
+        if (!enqueueOnly) {
+            consumeNextOp()
+        }
     }
 
     private fun stateReducer(
@@ -597,6 +612,26 @@ class BluetoothGattService: LifecycleService() {
         }
     }
 
+    private fun updateShimanoPasskey(passkey: String) {
+        val mac = bluetoothGatt?.device?.address
+        if (mac != null) {
+            log("Updating passkey to $passkey (${BikeUtil.Shimano.encodePasskey(passkey).toHexString()})")
+            _state.update {
+                it.copy(shimanoState = it.shimanoState?.copy(passkey = null))
+            }
+            lifecycleScope.launch {
+                passkeyDao.insertPasskey(
+                    Passkey(
+                        mac = mac,
+                        passkey = passkey
+                    )
+                )
+            }
+            writeCharacteristic(BleConstants.Characteristics.Shimano.PASSKEY, BikeUtil.Shimano.encodePasskey(passkey))
+            readCharacteristic(BleConstants.Characteristics.Shimano.PASSKEY, enqueueOnly = true)
+        }
+    }
+
     @OptIn(ExperimentalStdlibApi::class)
     private val gattCallback: BluetoothGattCallback = object : BluetoothGattCallback() {
         override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
@@ -786,6 +821,7 @@ class BluetoothGattService: LifecycleService() {
         ) = this@BluetoothGattService.writeCharacteristic(uuid, payload)
         fun clearLog() = _logEntries.update { emptyList() }
         fun entryPoint() = this@BluetoothGattService.entryPoint()
+        fun updateShimanoPasskey(passkey: String) = this@BluetoothGattService.updateShimanoPasskey(passkey)
     }
 
     companion object {

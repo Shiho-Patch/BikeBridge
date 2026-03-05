@@ -2,7 +2,6 @@ package dev.bg.bikebridge
 
 import dev.bg.bikebridge.util.BikeUtil
 import dev.bg.bikebridge.util.byteArrayOfInts
-import dev.bg.bikebridge.util.ktx.toHexString
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

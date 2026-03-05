@@ -1,5 +1,6 @@
 package dev.bg.bikebridge.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
@@ -21,6 +23,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -37,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.bg.bikebridge.R
@@ -263,13 +267,19 @@ fun <T: Payload> BikeSettingsOptionDialog(
 fun BikeSettingsStringDialog(
     title: String,
     value: String?,
-    waiting: Boolean
+    regex: Regex,
+    waiting: Boolean,
+    onChange: (String) -> Unit
 ) {
     var payloadDialog by remember { mutableStateOf(false) }
     var passkeyDialog by remember { mutableStateOf(false) }
 
     Row(
-        Modifier.fillMaxWidth(),
+        Modifier
+            .fillMaxWidth()
+            .clickable(value != null) {
+                passkeyDialog = true
+            },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -302,9 +312,18 @@ fun BikeSettingsStringDialog(
         payloadDialog,
         listOf(Pair(R.string.passkey, byteArrayOfInts(0x31, 0x32, 0x33, 0x34, 0x35, 0x36))),
     ) { payloadDialog = false }
-//    PasskeyDialog(passkeyDialog) {
-//        passkeyDialog = false
-//    }
+    PasskeyDialog(
+        value,
+        passkeyDialog,
+        regex,
+        onDismissRequest = {
+            passkeyDialog = false
+        },
+        onChange = {
+            passkeyDialog = false
+            onChange(it)
+        }
+    )
 }
 
 @Composable
@@ -361,10 +380,16 @@ private fun PayloadDialog(
 
 @Composable
 fun PasskeyDialog(
+    currentPasskey: String?,
     visible: Boolean,
-    onDismissRequest: () -> Unit
+    regex: Regex,
+    onDismissRequest: () -> Unit,
+    onChange: (String) -> Unit
 ) {
     if (visible) {
+        var passkey by remember { mutableStateOf("") }
+        var passkeyValid by remember { mutableStateOf(false) }
+
         AlertDialog(
             onDismissRequest = onDismissRequest,
             dismissButton = {
@@ -373,12 +398,27 @@ fun PasskeyDialog(
                 }
             },
             confirmButton = {
-                Button(onClick = onDismissRequest) {
+                Button(
+                    onClick = {
+                        onChange(passkey)
+                    },
+                    enabled = passkeyValid
+                ) {
                     Text(stringResource(R.string.save))
                 }
             },
             title = { Text(stringResource(R.string.passkey)) },
             text = {
+                OutlinedTextField(
+                    passkey,
+                    onValueChange = {
+                        passkey = it
+                        passkeyValid = regex.matches(it)
+                    },
+                    label = { Text(stringResource(R.string.passkey)) },
+                    placeholder = { Text(currentPasskey ?: "") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
+                )
             }
         )
     }

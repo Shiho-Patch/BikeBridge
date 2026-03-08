@@ -59,7 +59,7 @@ They will only show up if a valid value was returned when BikeBridge requested i
 +------------------+-------------+-------------+
 | Display units    | WIP         | WIP         |
 +------------------+-------------+-------------+
-| Passkey          | Yes         | WIP         |
+| Passkey          | Yes         | Yes         |
 +------------------+-------------+-------------+
 ```
 

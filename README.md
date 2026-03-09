@@ -83,6 +83,8 @@ There are numerous RF sniffers that support Bluetooth low energy or an [Android 
 
 For encrypted/bonded BLE connections, [crackle](https://github.com/mikeryan/crackle) can be used in post to brute-force the temporary key, provided the pairing process was observed.
 
+BikeBridge has [Wireshark Post-Dissectors](https://codeberg.org/bg443/emtb-dissectors) to aid in reverse engineering.
+
 ## Permissions
 BikeBridge requires a few permissions in order to function:
 - `BLUETOOTH`/`BLUETOOTH_SCAN`/`BLUETOOTH_ADMIN` - used to send and receive data to and from the bike
